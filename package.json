@@ -1,0 +1,21 @@
+{
+  "name": "freshpage",
+  "version": "0.2.0",
+  "private": true,
+  "description": "FreshPage \u2014 rot risk scoring, verification, owners and review queue for Confluence pages",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node --check src/index.js && node --check src/lib/freshness.js && node --check src/lib/risk.js && node --check src/lib/report.js && node --check src/lib/v2map.js && node test/freshness.test.mjs && node test/risk-report.test.mjs && node test/v2map.test.mjs",
+    "test": "node test/freshness.test.mjs && node test/risk-report.test.mjs && node test/v2map.test.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/bridge": "^7.5.1",
+    "@forge/kvs": "^2.1.5",
+    "@forge/react": "^12.6.2",
+    "@forge/resolver": "^2.0.2",
+    "react": "18.3.1"
+  }
+}

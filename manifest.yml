@@ -1,0 +1,82 @@
+# FreshPage — Confluence content rot detector.
+# app.id below is a placeholder: `forge register` writes the real ID
+# into this file. Do not overwrite manifest.yml after registering.
+modules:
+  confluence:contentBylineItem:
+    - key: freshpage-byline
+      resource: byline
+      resolver:
+        function: resolver
+      render: native
+      title: Freshness
+  confluence:globalPage:
+    - key: freshpage-dashboard
+      resource: dashboard
+      resolver:
+        function: resolver
+      render: native
+      title: FreshPage
+      route: freshpage
+  action:
+    - key: list-rotten-pages
+      name: List rotten Confluence pages
+      function: list-rotten
+      actionVerb: GET
+      description: >
+        Lists the stalest Confluence pages (rotten content) with age in days,
+        owner and last verification date, so agents can answer which pages
+        need review.
+      inputs:
+        limit:
+          title: Limit
+          type: integer
+          required: false
+          description: Maximum number of rotten pages to return (1-50).
+    - key: get-space-health
+      name: Get Confluence space health
+      function: space-health
+      actionVerb: GET
+      description: >
+        Reports per-space content health (health score, rotten share,
+        ownerless and overdue-review counts) and the rot trend between
+        the last two snapshots, so agents can answer which spaces are
+        decaying and whether it is getting better.
+  rovo:mcp:
+    - key: freshpage-mcp
+      name: FreshPage MCP
+      tools:
+        - list-rotten-pages
+        - get-space-health
+  scheduledTrigger:
+    - key: freshpage-weekly-snapshot
+      function: weekly-snapshot
+      interval: week
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: list-rotten
+      handler: index.listRottenPages
+    - key: space-health
+      handler: index.getSpaceHealth
+    - key: weekly-snapshot
+      handler: index.weeklySnapshot
+resources:
+  - key: byline
+    path: src/frontend/byline.jsx
+  - key: dashboard
+    path: src/frontend/dashboard.jsx
+permissions:
+  scopes:
+    - storage:app
+    # REST API v2 accepts granular scopes only; the classic
+    # read:confluence-content.all family gets 401 "scope does not
+    # match" from /wiki/api/v2/*.
+    - read:page:confluence
+    - write:page:confluence
+    - read:space:confluence
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-YOUR-APP-ID
