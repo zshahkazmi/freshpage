@@ -1,5 +1,7 @@
 # FreshPage
 
+Built for [Codegeist 2026](https://devpost.com/software/freshpage-j9k7s1). [59-second demo video](https://youtu.be/nxXAW5rTryI). Judges: use the Forge installation link in the Devpost submission, install on any Confluence Cloud site, then Apps → FreshPage → Seed demo pages.
+
 Content audits keep finding the same thing: 35–41% of Confluence pages
 have not been touched in six months or more. Atlassian's own
 developer-experience research puts "finding information" at the top of
@@ -78,9 +80,9 @@ history. Page content is never stored.
 
 Prerequisites: Node 20+, Forge CLI, `forge login` done.
 
-1. Extract `freshpage.zip` to `C:\freshpage`.
+1. Clone this repository and open the folder.
 2. ```powershell
-   cd C:\freshpage
+   cd freshpage
    npm install
    ```
 3. Register the app. This writes the real app ID into `manifest.yml`;
@@ -92,11 +94,11 @@ Prerequisites: Node 20+, Forge CLI, `forge login` done.
    picking an existing one.
 4. ```powershell
    forge deploy
-   forge install --site proofboard-dev.atlassian.net --product confluence
+   forge install --site <your-site>.atlassian.net --product confluence
    ```
    Approve the scopes when asked. If it says already installed, add
    `--upgrade`.
-5. Open https://proofboard-dev.atlassian.net/wiki — FreshPage is in
+5. Open https://<your-site>.atlassian.net/wiki — FreshPage is in
    the Apps menu, and every page gets a Freshness byline.
 6. Smoke test: dashboard → "Seed demo pages" (four pages: unverified,
    owned, verified, and a deprecated page with an overdue review that
